@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Kairo — AI Career Co-pilot",
+  "version": "1.0.0",
+  "description": "Apply to jobs instantly using your Kairo AI-built resume. Auto-fill applications, scrape JDs, and generate tailored resumes from any job page.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "notifications",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://kairo.up.railway.app/*",
+    "http://localhost:5000/*",
+    "https://*.naukri.com/*",
+    "https://*.internshala.com/*",
+    "https://*.linkedin.com/*",
+    "https://*.indeed.com/*",
+    "https://*.hirist.tech/*",
+    "https://*.unstop.com/*",
+    "https://*.wellfound.com/*",
+    "https://*.greenhouse.io/*",
+    "https://*.lever.co/*",
+    "https://*.workday.com/*"
+  ],
+  "action": {
+    "default_popup": "pages/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.naukri.com/*",
+        "https://*.internshala.com/*",
+        "https://*.linkedin.com/*",
+        "https://*.indeed.com/*",
+        "https://*.hirist.tech/*",
+        "https://*.unstop.com/*",
+        "https://*.wellfound.com/*",
+        "https://*.greenhouse.io/*",
+        "https://*.lever.co/*",
+        "https://*.workday.com/*"
+      ],
+      "js": ["scripts/content.js"],
+      "css": ["styles/content.css"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

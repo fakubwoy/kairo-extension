@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Welcome to Kairo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink:     #0a0a0f;
+  --cream:   #f5f0e8;
+  --gold:    #c9a84c;
+  --gold-lt: #e8d5a3;
+  --muted:   #6b6560;
+  --surf:    #13110e;
+  --surf2:   #1c1916;
+  --green:   #4caf7d;
+  --border:  rgba(201,168,76,0.14);
+}
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+/* Grain */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.35;
+}
+
+.card {
+  position: relative; z-index: 1;
+  max-width: 540px; width: 100%;
+  background: var(--surf);
+  border: 1px solid var(--border);
+  padding: 52px 48px 44px;
+  overflow: hidden;
+}
+
+/* Ambient glow */
+.card::before {
+  content: '';
+  position: absolute; right: -10%; top: -20%;
+  width: 55%; height: 60%;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.card::after {
+  content: '';
+  position: absolute; left: -5%; bottom: -10%;
+  width: 40%; height: 40%;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Logo */
+.logo-wrap {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin-bottom: 28px;
+}
+.logo-k-box {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, #c9a84c, #8b6914);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 24px rgba(201,168,76,0.3);
+}
+.logo-k-box span {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 900;
+  color: var(--ink); line-height: 1;
+}
+
+/* Heading */
+.heading {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px; font-weight: 900;
+  letter-spacing: -0.03em; line-height: 1.1;
+}
+.heading h1 .kai  { color: var(--gold); }
+.heading h1 .ro   { color: var(--cream); }
+
+.sub {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 40px;
+  max-width: 38ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Steps */
+.steps { margin-bottom: 40px; }
+.step {
+  display: grid;
+  grid-template-columns: 48px 1fr 36px;
+  gap: 0 14px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+.step:first-child { padding-top: 0; }
+.step:last-child  { border-bottom: none; padding-bottom: 0; }
+
+.step-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 900;
+  color: var(--gold); letter-spacing: -0.02em;
+  line-height: 1;
+}
+.step-icon-wrap {
+  color: var(--gold); opacity: 0.35;
+  display: flex; align-items: center; justify-content: flex-end;
+  flex-shrink: 0;
+}
+.step-body h3 {
+  font-size: 14px; font-weight: 500;
+  color: var(--cream); margin-bottom: 5px;
+}
+.step-body p {
+  font-size: 13px; color: var(--muted); line-height: 1.6;
+}
+
+/* CTA */
+.cta {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 15px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14.5px; font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+  width: 100%;
+  border: none;
+}
+.cta:hover { background: var(--gold-lt); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(201,168,76,0.28); }
+.cta-k {
+  width: 26px; height: 26px;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.cta-k span {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; font-weight: 900;
+  color: var(--gold); line-height: 1;
+}
+
+.note {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.note a { color: var(--gold); text-decoration: none; }
+.note a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="logo-wrap">
+    <div class="logo-k-box"><span>K</span></div>
+  </div>
+
+  <div class="heading">
+    <h1>Welcome to <span class="kai">Kai</span><span class="ro">ro</span></h1>
+  </div>
+  <p class="sub">Your AI career co-pilot is installed. Here's how to get started.</p>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h3>Build your profile</h3>
+        <p>Start an AI interview on Kairo to capture your academics, projects, skills, and experiences in detail.</p>
+      </div>
+      <div class="step-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h3>Browse any job board</h3>
+        <p>Visit Naukri, Internshala, LinkedIn, Indeed, or any job posting. The Kairo button appears automatically.</p>
+      </div>
+      <div class="step-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h3>Generate a tailored resume</h3>
+        <p>Click the Kairo button, then Generate Resume. Kairo reads the JD and builds a custom ATS-optimised resume in seconds.</p>
+      </div>
+      <div class="step-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <h3>Download and apply</h3>
+        <p>Edit inline, download as PDF, and submit with confidence. Every resume is unique to the role.</p>
+      </div>
+      <div class="step-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="https://kairo.up.railway.app" target="_blank" class="cta">
+    <div class="cta-k"><span>K</span></div>
+    Open Kairo
+  </a>
+  <p class="note">
+    Live at <a href="https://kairo.up.railway.app" target="_blank">kairo.up.railway.app</a> —
+    change the server URL anytime in extension settings.
+  </p>
+
+</div>
+</body>
+</html>
